@@ -1,15 +1,14 @@
-# --- 1. Install Julia ---
-# Download Julia tarball (adjust version if needed)
-wget https://julialang-s3.julialang.org/bin/linux/x64/1.11/julia-1.11.0-linux-x86_64.tar.gz
+# --- 1. Download Julia tarball (version 1.10 LTS) ---
+wget https://julialang-s3.julialang.org/bin/linux/x64/1.10.10/julia-1.10.10-linux-x86_64.tar.gz  # LTS version
 
 # Extract the tarball
-tar -xvzf julia-1.11.0-linux-x86_64.tar.gz
+tar -xvzf julia-1.10.10-linux-x86_64.tar.gz
 
 # Move Julia to /opt for system-wide access
-sudo mv julia-1.11.0 /opt/
+sudo mv julia-1.10.10 /opt/
 
 # Create a symbolic link to make Julia accessible globally
-sudo ln -s /opt/julia-1.11.0/bin/julia /usr/local/bin/julia
+sudo ln -s /opt/julia-1.10.10/bin/julia /usr/local/bin/julia
 
 # Verify Julia installation
 julia --version
@@ -19,7 +18,7 @@ julia --version
 sudo apt update
 sudo apt upgrade -y
 
-# Install the NVIDIA driver (ensure this is the correct version for RTX 5060)
+# Install the NVIDIA driver (ensure this is the correct version for your GPU, e.g., RTX 5060)
 sudo apt install nvidia-driver-525  # Replace with the correct driver version for RTX 5060
 
 # Install the CUDA toolkit (adjust version if necessary)
@@ -37,8 +36,8 @@ nvidia-smi
 sudo apt install python3-pip python3-dev libopenblas-dev liblapack-dev
 
 # Install FAISS (for vector search) and ONNX runtime (for model inference)
-pip install faiss-gpu
-pip install onnx onnxruntime
+pip3 install faiss-gpu
+pip3 install onnx onnxruntime
 
 # --- 4. Install Monitoring Tools for CPU and GPU Health ---
 # Install lm-sensors to monitor CPU temperature (ensure it's installed)
@@ -53,11 +52,15 @@ sudo apt install nvtop
 # --- 5. Install Julia Packages for AI Benchmarks ---
 # Start Julia and install the required packages
 julia
+
+# In Julia's REPL, run:
 using Pkg
 Pkg.add("CUDA")                # For GPU computations with CUDA
-Pkg.add("ONNXRunTime")         # For loading and running ONNX models
+Pkg.add("ONNXRuntime")         # For loading and running ONNX models
 Pkg.add("GraphNeuralNetworks")  # For working with Graph Neural Networks
 Pkg.add("PythonCall")          # For Python-Julia interoperability (e.g., FAISS)
+
+# Exit Julia's REPL after installation
 exit()
 
 # --- 6. Optional: Install Swap Space (For Memory Management) ---
